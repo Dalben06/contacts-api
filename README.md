@@ -1,46 +1,37 @@
 # Contacts Backend
 
-This is the backend for a contact management system.
+API em ASP.NET Core 8 para gerenciar uma agenda de contatos. Cada usuário pode criar uma conta, fazer login e acessar apenas os próprios contatos.
 
-## Technologies Used
+## O que a API oferece
 
-- **C#** - Main programming language.
-- **.NET Core** - Framework for building APIs.
-- **Docker** - Application containerization.
-- **SQL Server** - Database for storing contacts.
+- Cadastro e login com autenticação por JWT.
+- Criação, listagem, busca por nome, telefone ou e-mail, edição e desativação de contatos.
+- Swagger para explorar e testar as rotas em desenvolvimento.
 
-## Features
+## Guia rápido
 
-- CRUD operations for contacts (Create, Read, Update, Delete).
-- User Authentication and Authorization.
-- API Documentation with Swagger.
+Você precisa do **SDK do .NET 8** e de um **banco MySQL com as tabelas `Users` e `Persons` já criadas**. O repositório não inclui scripts para criar o esquema.
 
-## Setup
+1. Na raiz do repositório, configure a conexão e uma chave JWT de pelo menos 32 caracteres ASCII para o ambiente local:
 
-1. Clone the repository:
    ```bash
-   git clone https://github.com/Dalben06/contacts-backend.git
+   export DatabaseContext__ConnectionString='Server=localhost;Database=SEU_BANCO;User ID=SEU_USUARIO;Password=SUA_SENHA;'
+   export Configuration__Secret='SUBSTITUA_POR_UMA_CHAVE_ALEATORIA_LOCAL'
+   ```
 
-2. Configure the database in `appsettings.json`.
-3. Run the application:
-    ```bash
-    dotnet run
+2. Execute a API com o perfil de desenvolvimento HTTPS:
 
-## Docker
-
-To run the application using Docker:
-
-1. Build the image:
    ```bash
-   docker build -t contacts-backend .
+   dotnet dev-certs https --trust
+   dotnet run --project Source/Contacts.WebApi.API --launch-profile https
+   ```
 
-3. Run the container:
-    ```bash
-    docker run -p 5000:5000 contacts-backend
+3. Abra o [Swagger local](https://localhost:7239/swagger). Cadastre um usuário em `POST /api/Auth/Register` e faça login em `POST /api/Auth/Authenticate`. No botão **Authorize**, informe `Bearer <token>` com o JWT recebido e experimente `GET /api/Contact/GetAll`.
 
+## Saiba mais
 
-## Contributing
-Contributions are welcome! Feel free to open issues and pull requests.
+[Guia de arquitetura](docs/arquitetura.md): estrutura do projeto, padrões e fluxos de requisição.
 
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
+## Contribuições e licença
+
+Issues e pull requests são bem-vindos. O projeto usa a [licença MIT](LICENSE.txt).
