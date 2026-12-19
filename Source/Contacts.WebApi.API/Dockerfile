@@ -19,6 +19,8 @@ COPY ["Source/Contacts.Contact.Domain/Contacts.Contact.Domain.csproj", "Source/C
 COPY ["Source/Contacts.Core/Contacts.Core.csproj", "Source/Contacts.Core/"]
 COPY ["Source/Contacts.DependencyInjection/Contacts.DependencyInjection.csproj", "Source/Contacts.DependencyInjection/"]
 COPY ["Source/Contacts.WebApi.API/Contacts.WebApi.API.csproj", "Source/Contacts.WebApi.API/"]
+COPY ["Tests/Contacts.Auth.UnitTests/Contacts.Auth.UnitTests.csproj", "Tests/Contacts.Auth.UnitTests/"]
+COPY ["Tests/Contacts.Contact.UnitTests/Contacts.Contact.UnitTests.csproj", "Tests/Contacts.Contact.UnitTests/"]
 RUN dotnet restore "./contacts-backend.sln"
 COPY . .
 
