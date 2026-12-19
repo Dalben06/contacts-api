@@ -1,4 +1,5 @@
 using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using AutoMapper;
@@ -9,6 +10,7 @@ using Contacts.Auth.Domain.Entities;
 using Contacts.Auth.Domain.IRepositories;
 using Contacts.Core.Configuration;
 using FluentAssertions;
+using Microsoft.IdentityModel.Tokens;
 using Moq;
 
 namespace Contacts.Auth.UnitTests.Application;
@@ -70,16 +72,32 @@ public class AuthServiceTests
             Password = "correct-password"
         });
 
-        var token = new JwtSecurityTokenHandler().ReadJwtToken(response.Model.JWTToken);
+        var tokenHandler = new JwtSecurityTokenHandler();
+        var principal = tokenHandler.ValidateToken(
+            response.Model.JWTToken,
+            new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(JwtSecret)),
+                ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+                RequireSignedTokens = true,
+                RequireExpirationTime = true,
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero,
+                ValidateIssuer = false,
+                ValidateAudience = false
+            },
+            out var validatedToken);
+        var jwt = validatedToken.Should().BeOfType<JwtSecurityToken>().Subject;
         response.Notificacoes.Valid.Should().BeTrue();
         response.Model.Username.Should().Be(user.Username);
         response.Model.UUId.Should().Be(user.UUId);
         response.Model.ExpiredDate.Should().BeOnOrAfter(beforeLogin);
         response.Model.ExpiredDate.Should().BeOnOrBefore(DateTimeOffset.Now.AddDays(1));
-        token.Claims.Should().ContainSingle(claim =>
-            claim.Type == "unique_name" && claim.Value == user.Username);
-        token.Claims.Should().ContainSingle(claim =>
-            claim.Type == "nameid" && claim.Value == user.UUId.ToString());
+        jwt.Header.Alg.Should().Be(SecurityAlgorithms.HmacSha256);
+        jwt.ValidTo.Should().BeCloseTo(response.Model.ExpiredDate.UtcDateTime, TimeSpan.FromSeconds(1));
+        principal.FindFirst(ClaimTypes.Name)?.Value.Should().Be(user.Username);
+        principal.FindFirst(ClaimTypes.NameIdentifier)?.Value.Should().Be(user.UUId.ToString());
     }
 
     [TestMethod]
@@ -99,6 +117,29 @@ public class AuthServiceTests
 
         response.Model.Should().BeNull();
         response.Notificacoes.Invalid.Should().BeTrue();
+    }
+
+    [TestMethod]
+    public async Task Login_WhenStoredSaltIsMalformed_ReturnsStorageNotification()
+    {
+        var user = new User(
+            "demo-user",
+            Convert.ToBase64String(new byte[64]),
+            "not-base64");
+        var repository = new Mock<IAuthRepository>(MockBehavior.Strict);
+        repository.Setup(item => item.GetUserByUsernameAsync(user.Username))
+            .ReturnsAsync(user);
+        var service = CreateService(repository.Object);
+
+        var response = await service.Login(new AuthViewModel
+        {
+            Username = user.Username,
+            Password = "password"
+        });
+
+        response.Model.Should().BeNull();
+        response.Notificacoes.Notifications.Should().ContainSingle()
+            .Which.Should().NotBe("Password invalid!");
     }
 
     [TestMethod]

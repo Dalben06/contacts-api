@@ -166,7 +166,7 @@ Etapa 0
 - [x] Uma alteração proposital em validação faz ao menos um teste falhar.
 - [x] Os nomes dos testes descrevem cenário, ação e resultado esperado.
 
-**Evidência registrada em 2026-12-19:** `dotnet restore`, build Release e 62 testes unitários executados sem banco, Docker ou rede; Auth Application 98,27% de linhas e 85,71% de branches, Auth Domain 94,73% e 100%, Contact Application 100% e 100%, Contact Domain 91,30% e 90%; remoção temporária da validação de nome fez os dois casos esperados falharem e foi restaurada; imagem `contacts-api:etapa1` construída sem cache.
+**Evidência registrada em 2026-12-19:** `dotnet restore`, build Release e 64 testes unitários executados sem banco, Docker ou rede; Auth Application 98,27% de linhas e 85,71% de branches, Auth Domain 94,73% e 100%, Contact Application 100% e 100%, Contact Domain 91,30% e 90%; remoção temporária da validação de nome fez os dois casos esperados falharem e foi restaurada; imagem `contacts-api:etapa1` construída sem cache.
 
 ### Decisões
 

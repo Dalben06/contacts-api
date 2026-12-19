@@ -65,6 +65,19 @@ public class UserTests
     }
 
     [TestMethod]
+    public void IsCorrectPassword_WithMalformedBase64Salt_ThrowsFormatException()
+    {
+        var user = new User(
+            "demo-user",
+            Convert.ToBase64String(new byte[64]),
+            "not-base64");
+
+        var act = () => user.IsCorrectPassword(KnownPassword);
+
+        act.Should().Throw<FormatException>();
+    }
+
+    [TestMethod]
     public void IsCorrectPassword_WithInvalidHashLength_ThrowsArgumentException()
     {
         var user = new User(
