@@ -137,19 +137,19 @@ Etapa 0
 ## 1. Criar testes unitários com MSTest
 
 **Origem:** melhoria principal 2.  
-**Status inicial:** Não iniciado.  
+**Status atual:** Concluído.
 **Depende de:** etapa 0.  
 **Desbloqueia:** migração segura de banco, atualização do .NET e mudanças de regras.
 
 ### Checklist de entrega
 
-- [ ] Criar projetos de teste organizados por domínio e aplicação.
-- [ ] Configurar MSTest, FluentAssertions e mocks apenas onde houver dependência externa.
-- [ ] Cobrir validações de cadastro, autenticação e contatos.
-- [ ] Cobrir criação, atualização e desativação de contato.
-- [ ] Cobrir tentativas de operar sobre contato inexistente ou de outra conta.
-- [ ] Cobrir sucesso e erro do hash legado antes de modernizá-lo.
-- [ ] Executar toda a suíte sem banco, Docker ou rede.
+- [x] Criar projetos de teste organizados por domínio e aplicação.
+- [x] Configurar MSTest, FluentAssertions e mocks apenas onde houver dependência externa.
+- [x] Cobrir validações de cadastro, autenticação e contatos.
+- [x] Cobrir criação, atualização e desativação de contato.
+- [x] Cobrir tentativas de operar sobre contato inexistente ou de outra conta.
+- [x] Cobrir sucesso e erro do hash legado antes de modernizá-lo.
+- [x] Executar toda a suíte sem banco, Docker ou rede.
 
 ### Avaliação
 
@@ -162,9 +162,11 @@ Etapa 0
 
 ### Como verificar no projeto
 
-- [ ] `dotnet test` executa os testes unitários sem PostgreSQL.
-- [ ] Uma alteração proposital em validação faz ao menos um teste falhar.
-- [ ] Os nomes dos testes descrevem cenário, ação e resultado esperado.
+- [x] `dotnet test` executa os testes unitários sem PostgreSQL.
+- [x] Uma alteração proposital em validação faz ao menos um teste falhar.
+- [x] Os nomes dos testes descrevem cenário, ação e resultado esperado.
+
+**Evidência registrada em 2026-12-19:** `dotnet restore`, build Release e 64 testes unitários executados sem banco, Docker ou rede; Auth Application 98,27% de linhas e 85,71% de branches, Auth Domain 94,73% e 100%, Contact Application 100% e 100%, Contact Domain 91,30% e 90%; remoção temporária da validação de nome fez os dois casos esperados falharem e foi restaurada; imagem `contacts-api:etapa1` construída sem cache.
 
 ### Decisões
 
