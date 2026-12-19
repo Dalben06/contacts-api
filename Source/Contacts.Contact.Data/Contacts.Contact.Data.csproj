@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Contacts.Contact.Domain\Contacts.Contact.Domain.csproj" />
     <ProjectReference Include="..\Contacts.Contact.Domain\Contacts.Contact.Domain.csproj" />
     <ProjectReference Include="..\Contacts.Core\Contacts.Core.csproj" />
   </ItemGroup>

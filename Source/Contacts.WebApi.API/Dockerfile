@@ -9,15 +9,22 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+COPY ["contacts-backend.sln", "./"]
+COPY ["Source/Contacts.Auth.Application/Contacts.Auth.Application.csproj", "Source/Contacts.Auth.Application/"]
+COPY ["Source/Contacts.Auth.Data/Contacts.Auth.Data.csproj", "Source/Contacts.Auth.Data/"]
+COPY ["Source/Contacts.Auth.Domain/Contacts.Auth.Domain.csproj", "Source/Contacts.Auth.Domain/"]
+COPY ["Source/Contacts.Contact.Application/Contacts.Contact.Application.csproj", "Source/Contacts.Contact.Application/"]
+COPY ["Source/Contacts.Contact.Data/Contacts.Contact.Data.csproj", "Source/Contacts.Contact.Data/"]
+COPY ["Source/Contacts.Contact.Domain/Contacts.Contact.Domain.csproj", "Source/Contacts.Contact.Domain/"]
+COPY ["Source/Contacts.Core/Contacts.Core.csproj", "Source/Contacts.Core/"]
+COPY ["Source/Contacts.DependencyInjection/Contacts.DependencyInjection.csproj", "Source/Contacts.DependencyInjection/"]
 COPY ["Source/Contacts.WebApi.API/Contacts.WebApi.API.csproj", "Source/Contacts.WebApi.API/"]
-RUN dotnet restore "./Source/Contacts.WebApi.API/Contacts.WebApi.API.csproj"
+RUN dotnet restore "./contacts-backend.sln"
 COPY . .
-WORKDIR "/src/Source/Contacts.WebApi.API"
-RUN dotnet build "./Contacts.WebApi.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Contacts.WebApi.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./Source/Contacts.WebApi.API/Contacts.WebApi.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false --no-restore
 
 FROM base AS final
 WORKDIR /app

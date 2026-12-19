@@ -15,8 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Contacts.Contact.Application\Contacts.Contact.Application.csproj" />
-    <ProjectReference Include="..\..\Contacts.Contact.Domain\Contacts.Contact.Domain.csproj" />
     <ProjectReference Include="..\Contacts.Auth.Application\Contacts.Auth.Application.csproj" />
     <ProjectReference Include="..\Contacts.Auth.Data\Contacts.Auth.Data.csproj" />
     <ProjectReference Include="..\Contacts.Contact.Application\Contacts.Contact.Application.csproj" />
